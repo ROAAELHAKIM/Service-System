@@ -23,12 +23,12 @@ namespace ServiceSystem.Models
         HighLevel
     }
 
-    [Flags]
-     public enum Discount
+
+    public enum Discount
     {
-        NotSelected,
-        Value,
-        Percentage
+        NotSelected = 0,
+        Value = 1,
+        Percentage = 2
     }
     public class QuotationHeader
     {

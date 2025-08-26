@@ -571,7 +571,10 @@
             Controls.Add(groupBox1);
             Controls.Add(gridcontrolDetails);
             Controls.Add(savebutton);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             IconOptions.Image = Properties.Resources.icons8_offer_40;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "QuotationDetailReport";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quotation Report";

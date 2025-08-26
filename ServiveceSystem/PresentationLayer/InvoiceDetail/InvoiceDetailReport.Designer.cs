@@ -100,7 +100,7 @@
             // gridcontrolDetails
             // 
             gridcontrolDetails.EmbeddedNavigator.Margin = new Padding(6, 8, 6, 8);
-            gridcontrolDetails.Location = new Point(24, 646);
+            gridcontrolDetails.Location = new Point(24, 645);
             gridcontrolDetails.MainView = gridViewdet;
             gridcontrolDetails.Margin = new Padding(3, 4, 3, 4);
             gridcontrolDetails.Name = "gridcontrolDetails";
@@ -581,13 +581,17 @@
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1009, 965);
+            ClientSize = new Size(1009, 968);
             Controls.Add(gridcontrolDetails);
             Controls.Add(savebutton);
             Controls.Add(Invoice);
             Controls.Add(groupBox1);
             Controls.Add(Payment);
+            Font = new Font("Segoe UI", 8F);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             IconOptions.Image = Properties.Resources.icons8_invoice_64;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "InvoiceDetailReport";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Invoice Report";
