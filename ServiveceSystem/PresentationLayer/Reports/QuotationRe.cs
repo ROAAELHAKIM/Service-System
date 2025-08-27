@@ -11,6 +11,8 @@ namespace ServiceSystem.PresentationLayer.Reports
 		public QuotationRe()
 		{
 			InitializeComponent();
-		}
-	}
+           
+
+        }
+    }
 }

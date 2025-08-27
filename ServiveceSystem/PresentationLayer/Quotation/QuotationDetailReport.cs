@@ -256,30 +256,7 @@ namespace ServiceSystem.PresentationLayer.Quotation
 
         private void savebutton_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    var ds = GetQuotationData(_quotationHeaderId);
-
-            //    if (ds != null && ds.Tables.Contains("QuotationHeader") && ds.Tables.Contains("QuotationDetail"))
-            //    {
-            //        // Add calculated columns for the report
-            //        AddCalculatedColumns(ds);
-
-            //        QuotationReport report = new QuotationReport();
-            //        report.DataSource = ds;
-            //        report.DataMember = "QuotationHeader";
-
-            //        report.ShowPreview();
-            //    }
-            //    else
-            //    {
-            //        MessageBox.Show("Failed to load quotation data for report.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show($"Error generating report: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
+            
             ServiseDataSet ds = new ServiseDataSet();
 
             // Fill Header
@@ -291,8 +268,6 @@ namespace ServiceSystem.PresentationLayer.Quotation
                 detailAdapter.Fill(ds.QuotationDetail, _quotationHeaderId);
 
             // Bind to report
-            // QuotationReport report = new QuotationReport();
-            //   Quotation report = new Quotation();
             QuotationRe report = new QuotationRe();
             report.DataSource = ds;
             report.DataMember = "QuotationHeader"; // master table
@@ -300,173 +275,6 @@ namespace ServiceSystem.PresentationLayer.Quotation
 
         }
 
-        private void AddCalculatedColumns(DataSet ds)
-        {
-            try
-            {
-                // Add calculated columns to QuotationHeader table
-                if (ds.Tables.Contains("QuotationHeader"))
-                {
-                    var headerTable = ds.Tables["QuotationHeader"];
-                    
-                    // Add ContactName column if it doesn't exist
-                    if (!headerTable.Columns.Contains("ContactName"))
-                    {
-                        headerTable.Columns.Add("ContactName", typeof(string));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            var contactId = row["ContactId"];
-                            if (contactId != DBNull.Value)
-                            {
-                                var contact = _context.ContactPersons.FirstOrDefault(c => c.ContactId == (int)contactId);
-                                row["ContactName"] = contact?.ContactName ?? "N/A";
-                            }
-                        }
-                    }
-
-                    // Add ContactEmail column if it doesn't exist
-                    if (!headerTable.Columns.Contains("ContactEmail"))
-                    {
-                        headerTable.Columns.Add("ContactEmail", typeof(string));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            var contactId = row["ContactId"];
-                            if (contactId != DBNull.Value)
-                            {
-                                var contact = _context.ContactPersons.FirstOrDefault(c => c.ContactId == (int)contactId);
-                                row["ContactEmail"] = contact?.ContactEmail ?? "N/A";
-                            }
-                        }
-                    }
-
-                    // Add ContactPhone column if it doesn't exist
-                    if (!headerTable.Columns.Contains("ContactPhone"))
-                    {
-                        headerTable.Columns.Add("ContactPhone", typeof(string));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            var contactId = row["ContactId"];
-                            if (contactId != DBNull.Value)
-                            {
-                                var contact = _context.ContactPersons.FirstOrDefault(c => c.ContactId == (int)contactId);
-                                row["ContactPhone"] = contact?.ContactNumber ?? "N/A";
-                            }
-                        }
-                    }
-
-                    // Add ContactAddress column if it doesn't exist
-                    if (!headerTable.Columns.Contains("ContactAddress"))
-                    {
-                        headerTable.Columns.Add("ContactAddress", typeof(string));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            var clinicId = row["ClinicId"];
-                            if (clinicId != DBNull.Value)
-                            {
-                                var clinic = _context.Clinics.FirstOrDefault(c => c.ClinicId == (int)clinicId);
-                                row["ContactAddress"] = clinic?.Location ?? "N/A";
-                            }
-                        }
-                    }
-
-                    // Add QuotationNo column if it doesn't exist
-                    if (!headerTable.Columns.Contains("QuotationNo"))
-                    {
-                        headerTable.Columns.Add("QuotationNo", typeof(string));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            row["QuotationNo"] = row["QuotationNaMe"] ?? "N/A";
-                        }
-                    }
-
-                    // Add QuotationDate column if it doesn't exist
-                    if (!headerTable.Columns.Contains("QuotationDate"))
-                    {
-                        headerTable.Columns.Add("QuotationDate", typeof(string));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            var initialDate = row["InitialDate"];
-                            if (initialDate != DBNull.Value)
-                            {
-                                row["QuotationDate"] = Convert.ToDateTime(initialDate);
-                            }
-                            else
-                            {
-                                row["QuotationDate"] = DateTime.Now;
-                            }
-                        }
-                    }
-
-                    // Add TotalAmount column if it doesn't exist
-                    if (!headerTable.Columns.Contains("TotalAmount"))
-                    {
-                        headerTable.Columns.Add("TotalAmount", typeof(string));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            var totalDue = row["TotalDuo"];
-                            if (totalDue != DBNull.Value)
-                            {
-                                row["TotalAmount"] = Convert.ToDecimal(totalDue).ToString("C");
-                            }
-                            else
-                            {
-                                row["TotalAmount"] = "$0.00";
-                            }
-                        }
-                    }
-
-                    // Add QuotationId column if it doesn't exist
-                    if (!headerTable.Columns.Contains("QuotationId"))
-                    {
-                        headerTable.Columns.Add("QuotationId", typeof(int));
-                        if (headerTable.Rows.Count > 0)
-                        {
-                            var row = headerTable.Rows[0];
-                            var quotationId = row["QuotationId"];
-                            if (quotationId != DBNull.Value)
-                            {
-                                row["QuotationId"] = quotationId;
-                            }
-                            else
-                            {
-                                row["QuotationId"] = _quotationHeaderId;
-                            }
-                        }
-                    }
-                }
-
-                // Add calculated columns to QuotationDetail table
-                if (ds.Tables.Contains("QuotationDetail"))
-                {
-                    var detailTable = ds.Tables["QuotationDetail"];
-                    
-                    // Add ServiceName column if it doesn't exist
-                    if (!detailTable.Columns.Contains("ServiceName"))
-                    {
-                        detailTable.Columns.Add("ServiceName", typeof(string));
-                        foreach (DataRow row in detailTable.Rows)
-                        {
-                            var serviceId = row["ServiceId"];
-                            if (serviceId != DBNull.Value)
-                            {
-                                var service = _context.Services.FirstOrDefault(s => s.ServiceId == (int)serviceId);
-                                row["ServiceName"] = service?.Name ?? "N/A";
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error adding calculated columns: {ex.Message}");
-            }
-        }
+        
     }
 }
